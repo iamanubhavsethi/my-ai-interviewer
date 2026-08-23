@@ -101,7 +101,7 @@ mechanism, including how connections are reconstructed from unbound arrows.
 
 - `agoraData` (`token`, `uid`, `channel`, optional `agentId`)
 - `rtmClient` (already logged-in and subscribed)
-- `questionId` / `durationMin` (must match what was sent to `/api/invite-agent`)
+- `questionId` (must match what was sent to `/api/invite-agent`)
 - `onTokenWillExpire(uid)` callback for dual-token renewal
 - `onEndConversation()` callback for teardown and route stop call
 

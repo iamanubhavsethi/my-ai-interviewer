@@ -68,6 +68,17 @@ export interface BoardDiff {
 }
 
 /**
+ * Interview length, in minutes.
+ *
+ * Fixed rather than user-selectable: the Delivery Framework's step budget
+ * (requirements 5min, entities 2min, API 5min, high-level 10-15min, deep dives
+ * 10min) is written for a 35-45 minute interview. Shorter runs compress the
+ * deep dives to the point where the most valuable part of the interview
+ * effectively disappears.
+ */
+export const INTERVIEW_DURATION_MIN = 45;
+
+/**
  * Stages of the Hello Interview "Delivery Framework".
  *
  * @see https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery
@@ -122,7 +133,6 @@ export interface BoardPushRequest {
   question_id: string;
   phase: InterviewPhase;
   elapsed_ms: number;
-  duration_min: number;
   board: BoardSnapshot;
   diff: BoardDiff | null;
   /** When true, the agent is also asked to proactively comment on the change. */

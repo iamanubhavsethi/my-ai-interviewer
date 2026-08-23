@@ -27,15 +27,16 @@ Body (`ClientStartRequest`):
 {
   "requester_id": "1234",
   "channel_name": "ai-conversation-...",
-  "question_id": "url-shortener",
-  "duration_min": 30
+  "question_id": "url-shortener"
 }
 ```
 
-`question_id` and `duration_min` are optional; unknown ids fall back to the
-first question in the bank, and a missing/invalid duration falls back to 30.
-Both drive the interviewer's persona, greeting, and stage pacing, so the client
-must send the *same* values to `/api/interview/board`.
+`question_id` is optional; unknown ids fall back to the first question in the
+bank. It drives the interviewer's persona and greeting, so the client must send
+the *same* value to `/api/interview/board`.
+
+Interview length is not a request parameter — it is fixed by
+`INTERVIEW_DURATION_MIN` in `lib/interview/types.ts` and shared by both sides.
 
 Success (`AgentResponse`):
 
@@ -57,7 +58,6 @@ Pushes the candidate's whiteboard into a running agent. Body
   "question_id": "url-shortener",
   "phase": "highlevel",
   "elapsed_ms": 480000,
-  "duration_min": 30,
   "board": { "nodes": [], "edges": [], "notes": [], "sketchStrokes": 0, "version": 4, "capturedAt": 0 },
   "diff": null,
   "nudge": false,
@@ -120,7 +120,7 @@ From `types/conversation.ts` (high-use):
 
 - `AgoraTokenData`: token bootstrap payload consumed by `LandingPage`.
 - `AgoraRenewalTokens`: renewal callback result (`rtcToken`, `rtmToken`).
-- `ConversationComponentProps`: runtime dependencies for in-call component, including `questionId` and `durationMin`.
+- `ConversationComponentProps`: runtime dependencies for in-call component, including `questionId`.
 
 From `lib/interview/types.ts`:
 

@@ -2,13 +2,16 @@
 
 import { Check, Eye, Loader2, TriangleAlert } from 'lucide-react';
 import { PHASE_LABELS } from '@/lib/interview/prompts';
-import { INTERVIEW_PHASES, type InterviewPhase } from '@/lib/interview/types';
+import {
+  INTERVIEW_DURATION_MIN,
+  INTERVIEW_PHASES,
+  type InterviewPhase,
+} from '@/lib/interview/types';
 import type { DirectorStatus } from '@/hooks/use-interview-director';
 
 type InterviewHudProps = {
   phase: InterviewPhase;
   elapsedMs: number;
-  durationMin: number;
   status: DirectorStatus;
   syncedVersion: number;
   onAdvancePhase: (phase: InterviewPhase) => void;
@@ -73,12 +76,11 @@ function SyncBadge({
 export function InterviewHud({
   phase,
   elapsedMs,
-  durationMin,
   status,
   syncedVersion,
   onAdvancePhase,
 }: InterviewHudProps) {
-  const totalMs = durationMin * 60_000;
+  const totalMs = INTERVIEW_DURATION_MIN * 60_000;
   const remainingMs = totalMs - elapsedMs;
   const isOvertime = remainingMs < 0;
   const currentIndex = INTERVIEW_PHASES.indexOf(phase);
@@ -94,7 +96,7 @@ export function InterviewHud({
           {formatClock(elapsedMs)}
         </span>
         <span className="text-xs text-muted-foreground">
-          / {durationMin}:00
+          / {INTERVIEW_DURATION_MIN}:00
         </span>
       </div>
 

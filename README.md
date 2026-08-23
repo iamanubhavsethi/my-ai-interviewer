@@ -74,7 +74,7 @@ Getting started is quick and easy: install the CLI _(skip if you already have it
    pnpm dev
    ```
 
-3. Open [http://localhost:3000](http://localhost:3000), pick a question and a length, then click **Start interview**.
+3. Open [http://localhost:3000](http://localhost:3000), pick a question, then click **Start interview**.
 
 If the agent does not join or transcripts do not appear, run **`agora project doctor --deep`** to check credentials, feature enablement, network reachability, and local env binding.
 
@@ -172,7 +172,7 @@ Excalidraw onChange
 
 - six classic questions: Bitly, Facebook News Feed, WhatsApp, API Rate Limiter, YouTube, Uber
 - an Excalidraw whiteboard the interviewer can actually read
-- a staged interview clock following the Hello Interview Delivery Framework — requirements → core entities → API → high-level design → deep dives → wrap-up feedback — paced to a 15, 30, or 45 minute session
+- a fixed 45-minute interview following the Hello Interview Delivery Framework — requirements → core entities → API → high-level design → deep dives → wrap-up feedback
 - proactive interjections when you draw in silence, gated so the interviewer doesn't talk over you
 - a **Board seen** indicator so you can tell the interviewer is keeping up
 - RTC audio plus RTM transcript and state events, with per-stage latency from `AGENT_METRICS`
@@ -189,7 +189,7 @@ Excalidraw onChange
 
 ### Interview stages
 
-The interviewer runs the [Hello Interview Delivery Framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) and is responsible for keeping you on it. Stage boundaries are fractions of the total, so the same script works at 15, 30, or 45 minutes.
+The interviewer runs the [Hello Interview Delivery Framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) and is responsible for keeping you on it. Interview length is fixed at **45 minutes** — the framework's step budget is written for a 35–45 minute interview, and shorter runs compress the deep dives until the most valuable part of the interview disappears. Change `INTERVIEW_DURATION_MIN` in `lib/interview/types.ts` if you disagree.
 
 | Stage | Share of the clock | What the interviewer pushes for |
 | --- | --- | --- |

@@ -4,7 +4,7 @@
 
 ## Where It Lives
 
-All of the managed agent configuration is built in `app/api/invite-agent/route.ts`. The route receives `{ requester_id, channel_name, question_id, duration_min }` from `LandingPage`, constructs an `Agent` from `agora-agents`, and starts a session bound to the requester's RTC channel.
+All of the managed agent configuration is built in `app/api/invite-agent/route.ts`. The route receives `{ requester_id, channel_name, question_id }` from `LandingPage`, constructs an `Agent` from `agora-agents`, and starts a session bound to the requester's RTC channel.
 
 ## Where the Prompt Comes From
 
@@ -13,10 +13,9 @@ are derived from the selected interview question:
 
 ```ts
 const question = findQuestion(body.question_id ?? '');
-const durationMin = body.duration_min > 0 ? body.duration_min : 30;
-const greeting = buildGreeting(question, durationMin);
+const greeting = buildGreeting(question);
 const instructions = buildSystemMessages({
-  question, phase: 'intro', elapsedMs: 0, durationMin,
+  question, phase: 'intro', elapsedMs: 0,
   board: EMPTY_BOARD, diff: null,
 }).map((m) => m.content).join('\n\n');
 ```

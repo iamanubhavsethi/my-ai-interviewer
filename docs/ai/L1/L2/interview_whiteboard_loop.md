@@ -136,10 +136,11 @@ Two deviations from the framework's literal step list, both deliberate:
   for data-processing systems, so it lives as guidance inside `highlevel` rather
   than being forced onto every question.
 
-`phaseForElapsed()` maps elapsed time to a stage as a fraction of total length,
-so the same script works for a 15-, 30-, or 45-minute interview. The fractions
-reproduce the framework's own budget for a 35-45 minute interview
-(Requirements 5min, Core Entities 2min, API 5min, HLD 10-15min, Deep Dives 10min).
+`phaseForElapsed()` maps elapsed time to a stage as a fraction of the interview.
+Length is fixed at `INTERVIEW_DURATION_MIN` (45), because the framework's own
+budget — Requirements 5min, Core Entities 2min, API 5min, HLD 10-15min, Deep
+Dives 10min — is written for a 35-45 minute interview. Shorter runs compress the
+deep dives until the most valuable part of the interview effectively disappears.
 
 Stages only ever move **forward** — otherwise manually skipping ahead would be
 undone a second later when the clock recomputes the stage implied by elapsed

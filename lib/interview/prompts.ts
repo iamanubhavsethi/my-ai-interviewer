@@ -8,11 +8,12 @@
  */
 
 import { serializeBoard, serializeDiff } from './board';
-import type {
-  BoardDiff,
-  BoardSnapshot,
-  InterviewPhase,
-  InterviewQuestion,
+import {
+  INTERVIEW_DURATION_MIN,
+  type BoardDiff,
+  type BoardSnapshot,
+  type InterviewPhase,
+  type InterviewQuestion,
 } from './types';
 
 export const INTERVIEWER_NAME = 'Alex';
@@ -290,13 +291,12 @@ export function findQuestion(id: string): InterviewQuestion {
 }
 
 /**
- * Stage boundaries as a fraction of total interview length, so the same script
- * works for a 15-minute run and a 45-minute full loop.
+ * Stage boundaries as a fraction of the interview, following the Delivery
+ * Framework's own budget: Requirements 5min, Core Entities 2min, API 5min,
+ * High-Level Design 10-15min, Deep Dives 10min.
  *
- * Proportions follow the Delivery Framework's own budget for a ~35-45 minute
- * interview: Requirements 5min, Core Entities 2min, API 5min, High Level Design
- * 10-15min, Deep Dives 10min. On a 30-minute session that lands at roughly
- * 1.2 / 4.8 / 2.1 / 4.5 / 9 / 6.3 / 2.1 minutes per stage.
+ * Over the fixed 45 minutes that lands at roughly
+ * 1.8 / 7.2 / 3.1 / 6.8 / 13.5 / 9.5 / 3.1 minutes per stage.
  */
 const PHASE_BOUNDARIES: { phase: InterviewPhase; until: number }[] = [
   { phase: 'intro', until: 0.04 },
@@ -308,11 +308,8 @@ const PHASE_BOUNDARIES: { phase: InterviewPhase; until: number }[] = [
   { phase: 'wrapup', until: 1.01 },
 ];
 
-export function phaseForElapsed(
-  elapsedMs: number,
-  durationMin: number,
-): InterviewPhase {
-  const fraction = elapsedMs / (durationMin * 60_000);
+export function phaseForElapsed(elapsedMs: number): InterviewPhase {
+  const fraction = elapsedMs / (INTERVIEW_DURATION_MIN * 60_000);
   for (const boundary of PHASE_BOUNDARIES) {
     if (fraction < boundary.until) return boundary.phase;
   }
@@ -354,14 +351,11 @@ const PHASE_GUIDANCE: Record<InterviewPhase, string> = {
 };
 
 /** Voice-interview behavioural rules — the core persona. */
-function baseInstructions(
-  question: InterviewQuestion,
-  durationMin: number,
-): string {
+function baseInstructions(question: InterviewQuestion): string {
   const bullets = (items: string[]) =>
     items.map((item) => `- ${item}`).join('\n');
 
-  return `You are ${INTERVIEWER_NAME}, a senior staff engineer conducting a ${durationMin}-minute system design interview. The candidate is a software engineer. This is a live voice conversation and the candidate is drawing on a shared whiteboard that you can see.
+  return `You are ${INTERVIEWER_NAME}, a senior staff engineer conducting a ${INTERVIEW_DURATION_MIN}-minute system design interview. The candidate is a software engineer. This is a live voice conversation and the candidate is drawing on a shared whiteboard that you can see.
 
 # The Problem
 ${question.prompt}
@@ -441,7 +435,6 @@ export interface SystemMessageInput {
   question: InterviewQuestion;
   phase: InterviewPhase;
   elapsedMs: number;
-  durationMin: number;
   board: BoardSnapshot;
   diff: BoardDiff | null;
 }
@@ -455,13 +448,13 @@ export interface SystemMessageInput {
 export function buildSystemMessages(
   input: SystemMessageInput,
 ): { role: 'system'; content: string }[] {
-  const { question, phase, elapsedMs, durationMin, board, diff } = input;
+  const { question, phase, elapsedMs, board, diff } = input;
 
   const elapsedMin = Math.floor(elapsedMs / 60_000);
-  const remainingMin = Math.max(0, durationMin - elapsedMin);
+  const remainingMin = Math.max(0, INTERVIEW_DURATION_MIN - elapsedMin);
 
   const messages: { role: 'system'; content: string }[] = [
-    { role: 'system', content: baseInstructions(question, durationMin) },
+    { role: 'system', content: baseInstructions(question) },
     {
       role: 'system',
       content: `CURRENT STAGE: ${PHASE_LABELS[phase]} — about ${elapsedMin} minute(s) in, ${remainingMin} minute(s) left.
@@ -514,9 +507,6 @@ export function buildPhaseTransitionInstruction(
 }
 
 /** Opening line the agent speaks when it joins the channel. */
-export function buildGreeting(
-  question: InterviewQuestion,
-  durationMin: number,
-): string {
-  return `Hi, I'm ${INTERVIEWER_NAME}, I'll be running your system design interview today. We've got about ${durationMin} minutes. Here's the problem: ${question.prompt} Take a moment with that, and let's start with requirements before you draw anything — tell me what you think the system needs to do, and ask me anything you need to pin down.`;
+export function buildGreeting(question: InterviewQuestion): string {
+  return `Hi, I'm ${INTERVIEWER_NAME}, I'll be running your system design interview today. We've got about ${INTERVIEW_DURATION_MIN} minutes. Here's the problem: ${question.prompt} Take a moment with that, and let's start with requirements before you draw anything — tell me what you think the system needs to do, and ask me anything you need to pin down.`;
 }

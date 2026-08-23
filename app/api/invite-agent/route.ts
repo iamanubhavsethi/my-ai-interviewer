@@ -36,15 +36,13 @@ export async function POST(request: NextRequest) {
     // Interview configuration — the persona, greeting, and opening system
     // prompt are all derived from the chosen question.
     const question = findQuestion(body.question_id ?? '');
-    const durationMin = body.duration_min && body.duration_min > 0 ? body.duration_min : 30;
-    const greeting = buildGreeting(question, durationMin);
+    const greeting = buildGreeting(question);
     // Same builder the whiteboard push uses, so the prompt the agent starts with
     // and the prompt it gets refreshed with never drift apart.
     const instructions = buildSystemMessages({
       question,
       phase: 'intro',
       elapsedMs: 0,
-      durationMin,
       board: EMPTY_BOARD,
       diff: null,
     })

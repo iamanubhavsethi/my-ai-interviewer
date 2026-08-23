@@ -3,16 +3,13 @@
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { INTERVIEW_QUESTIONS } from '@/lib/interview/prompts';
-
-export const INTERVIEW_DURATIONS = [15, 30, 45] as const;
+import { INTERVIEW_DURATION_MIN } from '@/lib/interview/types';
 
 type InterviewSetupCardProps = {
   isLoading: boolean;
   error: string | null;
   questionId: string;
-  durationMin: number;
   onQuestionChange: (id: string) => void;
-  onDurationChange: (minutes: number) => void;
   onStart: () => void;
 };
 
@@ -20,9 +17,7 @@ export function InterviewSetupCard({
   isLoading,
   error,
   questionId,
-  durationMin,
   onQuestionChange,
-  onDurationChange,
   onStart,
 }: InterviewSetupCardProps) {
   const selected =
@@ -70,37 +65,20 @@ export function InterviewSetupCard({
         </div>
       </fieldset>
 
-      <fieldset className="mt-6">
-        <legend className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Length
-        </legend>
-        <div className="mt-3 flex gap-2">
-          {INTERVIEW_DURATIONS.map((minutes) => {
-            const isSelected = minutes === durationMin;
-            return (
-              <button
-                key={minutes}
-                type="button"
-                onClick={() => onDurationChange(minutes)}
-                aria-pressed={isSelected}
-                className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
-                  isSelected
-                    ? 'border-primary bg-primary/10 text-foreground'
-                    : 'border-border bg-background text-muted-foreground hover:border-primary/50'
-                }`}
-              >
-                {minutes} min
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Paced to the Delivery Framework: requirements, core entities, API,
+      <div className="mt-6 rounded-xl border border-border bg-background/60 p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          Format
+        </p>
+        <p className="mt-2 text-sm leading-6 text-foreground">
+          <span className="font-medium">
+            {INTERVIEW_DURATION_MIN} minutes
+          </span>
+          , paced to the Delivery Framework: requirements, core entities, API,
           high-level design, deep dives, then wrap-up feedback.
         </p>
-      </fieldset>
+      </div>
 
-      <div className="mt-6 rounded-xl border border-border bg-background/60 p-4">
+      <div className="mt-4 rounded-xl border border-border bg-background/60 p-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           You&apos;ll be asked
         </p>

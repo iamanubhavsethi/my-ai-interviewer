@@ -62,7 +62,7 @@ Do not recreate Agora ConvoAI integration from memory. Provider schemas, SDK bui
 ## Stable Contracts
 
 - `GET /api/generate-agora-token` returns `{ token, uid, channel }`.
-- `POST /api/invite-agent` accepts `{ requester_id, channel_name }` (plus optional `question_id`, `duration_min`) and returns the agent id/state payload.
+- `POST /api/invite-agent` accepts `{ requester_id, channel_name }` (plus optional `question_id`) and returns the agent id/state payload.
 - `POST /api/interview/board` accepts a `BoardPushRequest` and returns `{ ok, pushed, nudged }`.
 - `POST /api/stop-conversation` accepts `{ agent_id }` and treats already-stopping sessions as success.
 - Required env vars are `NEXT_PUBLIC_AGORA_APP_ID` and `NEXT_AGORA_APP_CERTIFICATE`.

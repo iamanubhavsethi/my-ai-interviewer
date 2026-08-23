@@ -12,9 +12,10 @@ import {
   findQuestion,
 } from '@/lib/interview/prompts';
 import { DEFAULT_AGENT_UID } from '@/lib/agora';
-import type {
-  BoardPushRequest,
-  BoardPushResponse,
+import {
+  INTERVIEW_DURATION_MIN,
+  type BoardPushRequest,
+  type BoardPushResponse,
 } from '@/lib/interview/types';
 
 const agentUid = process.env.NEXT_PUBLIC_AGENT_UID ?? String(DEFAULT_AGENT_UID);
@@ -78,7 +79,6 @@ export async function POST(request: NextRequest) {
   }
 
   const question = findQuestion(body.question_id);
-  const durationMin = body.duration_min > 0 ? body.duration_min : 30;
 
   try {
     await pushSystemMessages(
@@ -87,7 +87,6 @@ export async function POST(request: NextRequest) {
         question,
         phase: body.phase,
         elapsedMs: body.elapsed_ms ?? 0,
-        durationMin,
         board: body.board,
         diff: body.diff,
       }),
@@ -117,7 +116,10 @@ export async function POST(request: NextRequest) {
   const instruction = body.phase_changed_to
     ? buildPhaseTransitionInstruction(
         body.phase_changed_to,
-        Math.max(0, durationMin - Math.floor((body.elapsed_ms ?? 0) / 60_000)),
+        Math.max(
+          0,
+          INTERVIEW_DURATION_MIN - Math.floor((body.elapsed_ms ?? 0) / 60_000),
+        ),
       )
     : body.nudge
       ? buildNudgeInstruction(body.diff, body.phase)

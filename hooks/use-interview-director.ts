@@ -39,7 +39,6 @@ export interface InterviewDirectorOptions {
   agentId: string | undefined;
   channel: string;
   questionId: string;
-  durationMin: number;
   /** Wall-clock start of the interview. */
   startedAt: number;
   /** Latest semantic board snapshot from the whiteboard. */
@@ -77,7 +76,6 @@ export function useInterviewDirector({
   agentId,
   channel,
   questionId,
-  durationMin,
   startedAt,
   board,
   lastVoiceActivityAt,
@@ -141,7 +139,6 @@ export function useInterviewDirector({
         question_id: questionId,
         phase: options.phaseChangedTo ?? current.phase,
         elapsed_ms: current.elapsedMs,
-        duration_min: durationMin,
         board: snapshot,
         diff,
         nudge: options.nudge,
@@ -188,7 +185,7 @@ export function useInterviewDirector({
         inFlightRef.current = false;
       }
     },
-    [channel, durationMin, questionId],
+    [channel, questionId],
   );
 
   // Interview clock. Also owns automatic stage transitions.
@@ -198,7 +195,7 @@ export function useInterviewDirector({
       const nextElapsed = Date.now() - startedAt;
       setElapsedMs(nextElapsed);
 
-      const nextPhase = phaseForElapsed(nextElapsed, durationMin);
+      const nextPhase = phaseForElapsed(nextElapsed);
       // Stages only ever move forward. Without this, manually skipping ahead
       // would be undone a second later when the clock recomputes the stage
       // the elapsed time alone implies.
@@ -226,7 +223,7 @@ export function useInterviewDirector({
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [enabled, startedAt, durationMin, push]);
+  }, [enabled, startedAt, push]);
 
   // Board changes: debounce, then decide whether this also warrants speaking up.
   useEffect(() => {

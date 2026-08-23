@@ -100,7 +100,6 @@ export default function ConversationComponent({
   agoraData,
   rtmClient,
   questionId,
-  durationMin,
   onTokenWillExpire,
   onEndConversation,
 }: ConversationComponentProps) {
@@ -429,7 +428,6 @@ export default function ConversationComponent({
     agentId: agoraData.agentId,
     channel: agoraData.channel,
     questionId,
-    durationMin,
     startedAt: startedAt ?? Date.now(),
     board,
     lastVoiceActivityAt,
@@ -537,7 +535,6 @@ export default function ConversationComponent({
         <InterviewHud
           phase={director.phase}
           elapsedMs={director.elapsedMs}
-          durationMin={durationMin}
           status={director.status}
           syncedVersion={director.syncedVersion}
           onAdvancePhase={director.advancePhase}

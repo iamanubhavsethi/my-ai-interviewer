@@ -70,7 +70,6 @@ export default function LandingPage() {
   const [rtmClient, setRtmClient] = useState<RTMClient | null>(null);
   const [agentJoinError, setAgentJoinError] = useState(false);
   const [questionId, setQuestionId] = useState(INTERVIEW_QUESTIONS[0].id);
-  const [durationMin, setDurationMin] = useState(30);
 
   const handleStartConversation = async () => {
     setIsLoading(true);
@@ -102,7 +101,6 @@ export default function LandingPage() {
             requester_id: responseData.uid,
             channel_name: responseData.channel,
             question_id: questionId,
-            duration_min: durationMin,
           } as ClientStartRequest),
         })
           .then(async (res) => {
@@ -228,9 +226,7 @@ export default function LandingPage() {
               isLoading={isLoading}
               error={error}
               questionId={questionId}
-              durationMin={durationMin}
               onQuestionChange={setQuestionId}
-              onDurationChange={setDurationMin}
               onStart={handleStartConversation}
             />
           ) : agoraData && rtmClient ? (
@@ -250,7 +246,6 @@ export default function LandingPage() {
                       agoraData={agoraData}
                       rtmClient={rtmClient}
                       questionId={questionId}
-                      durationMin={durationMin}
                       onTokenWillExpire={handleTokenWillExpire}
                       onEndConversation={handleEndConversation}
                     />
